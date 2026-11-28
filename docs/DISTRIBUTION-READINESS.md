@@ -1,15 +1,15 @@
 # Checklist de prontidão para distribuição
 
-**Data:** 27 de novembro de 2026\
-**Versão candidata:** `0.2.0`\
-**Decisão:** **PRONTO COM RESSALVAS.** O release candidate está tecnicamente
-validado: CI com 5/5 jobs no commit `0a92454` (run `45983936564`), 113 testes
-Linux/47 subtests, 38 testes de frontend e seis cenários funcionais aprovados
-manualmente em Home Assistant real. A publicação depende de merge/tag/release e
-das pendências listadas abaixo: `aarch64`, backup/restauração, atualização pela
-loja, options flow/reauth E2E, screenshots, `brand/icon.png` e catálogo padrão
-do HACS. Este diff documental precisa de uma nova execução da CI antes do
-commit final.
+**Data:** 28 de novembro de 2026\
+**Versão:** `0.2.0` (na `main`, não publicada)\
+**Decisão:** **PRONTO COM RESSALVAS.** O código da `0.2.0` está integrado à
+`main` pelo squash do PR #1 (commit `1be69a8`, 28/11/2026) e a CI pós-merge
+aprovou os cinco jobs no run `46136556843`. A publicação formal ainda depende de
+tag e GitHub Release, com autorização explícita do mantenedor, e das pendências
+listadas abaixo: `aarch64`, backup/restauração, atualização pela loja, options
+flow/reauth E2E, WAF externo, screenshots, `brand/icon.png` e catálogo padrão do
+HACS. Este diff documental precisa de uma nova execução da CI antes do commit
+final.
 
 Cada item abaixo tem estado e evidência. Documentação existente não conta como
 teste executado.
@@ -22,10 +22,10 @@ teste executado.
 | 4 | Documentação técnica coerente | **CONCLUÍDO** | `DOCS.md`, `AGENTS.md` e `docs/` revisados | Repetir após cada mudança funcional |
 | 5 | CHANGELOG atualizado | **CONCLUÍDO** | `CHANGELOG.md` com `0.2.0` (não publicado), painel, licença Lit e validações | Publicar após validação |
 | 6 | Versões consistentes | **CONCLUÍDO** | `config.yaml`, `manifest.json` e CHANGELOG em `0.2.0`; validadas por `scripts/validate_repo.py` | — |
-| 7 | Manifestos validados | **CONCLUÍDO** | Hassfest oficial aprovado no CI (run 45983936564) | — |
-| 8 | CI configurada e executada | **CONCLUÍDO** | 5 jobs aprovados no run 45983936564, commit `0a92454` | — |
-| 9 | Testes automatizados executados | **CONCLUÍDO** | **113 testes e 47 subtestes** no Linux/CI; 38 testes de frontend; 112/1/47 no Windows suplementar | — |
-| 10 | Hassfest validado | **CONCLUÍDO** | job `hassfest` aprovado no run 45983936564 | — |
+| 7 | Manifestos validados | **CONCLUÍDO** | Hassfest oficial aprovado nos runs `45983936564` (PR) e `46136556843` (main) | — |
+| 8 | CI configurada e executada | **CONCLUÍDO** | 5 jobs aprovados no run `46136556843` (main, commit `1be69a8`) e no run `45995177713` (PR, commit `7dc9f0e`) | — |
+| 9 | Testes automatizados executados | **CONCLUÍDO** | **113 testes e 47 subtestes** no run `45983936564` (commit `0a92454`); 38 testes de frontend; 112/1/47 no Windows suplementar | — |
+| 10 | Hassfest validado | **CONCLUÍDO** | jobs `hassfest` aprovados nos runs `45983936564` e `46136556843` | — |
 | 11 | Requisitos HACS verificados | **PARCIAL** | HACS Action aprovada com ignores de metadados do GitHub | `brand/icon.png`, release e Action sem ignores para o catálogo padrão |
 | 12 | Repositório de add-ons validado | **PARCIAL** | metadados validados; tag/digest upstream confirmada no GHCR com `linux/amd64` e `linux/arm64`; `0.2.0` instalada/testada em HA real | Atualização `0.1.1 → 0.2.0` pela loja e `aarch64` |
 | 13 | Arquiteturas documentadas | **CONCLUÍDO** | `amd64` e `aarch64` em `config.yaml`; matriz distingue declaração, índice OCI e execução | `aarch64` não executado |
@@ -35,18 +35,34 @@ teste executado.
 | 17 | Instruções de suporte disponíveis | **CONCLUÍDO** | README, templates de issue e `DOCS.md` | — |
 | 18 | Testes manuais | **PARCIAL** | seis cenários funcionais aprovados pelo usuário em HA real | backup/restauração, `aarch64`, atualização pela loja, options flow/reauth, WAF externo |
 
-## CI remoto — 27/11/2026
+## CI pós-merge na `main` — 28/11/2026
 
 | Item | Resultado |
 |---|---|
-| Run | [45983936564](https://github.com/flaviocorrea13/alexa-skill/actions/runs/45983936564) |
-| Commit | `0a92454e728bb6a3957abddc4406506b63440c00` |
-| PR | #1, pronto para revisão |
+| Run | [46136556843](https://github.com/flaviocorrea13/alexa-skill/actions/runs/46136556843) |
+| Commit | `1be69a83cb30828ab4b5f364e6d8333dd06d48e6` |
+| Evento / branch | `push` / `main` |
+| Resultado geral | **success — 5/5 jobs** |
 | Repository and add-on validation | **Sucesso** |
-| Integration tests (Linux, Python 3.14.10, HA 2026.10.4) | **Sucesso — 113 testes, 47 subtestes** |
-| Frontend build | **Sucesso — 38 testes, typecheck, build e bundle reproduzível** |
+| Integration tests (Home Assistant harness) | **Sucesso** (contagem não registrada nesta execução) |
+| Frontend build | **Sucesso** |
 | Hassfest | **Sucesso** |
 | HACS validation | **Sucesso** |
+
+## CI do PR #1 — histórico
+
+| Item | Resultado |
+|---|---|
+| Run final do PR | [45995177713](https://github.com/flaviocorrea13/alexa-skill/actions/runs/45995177713) |
+| Commit do run final | `7dc9f0e738f7f998580a08306b00c80be0360e9f` |
+| Resultado do run final | **success — 5/5 jobs** |
+| Run com contagens | [45983936564](https://github.com/flaviocorrea13/alexa-skill/actions/runs/45983936564) |
+| Commit do run com contagens | `0a92454e728bb6a3957abddc4406506b63440c00` |
+| Integration tests (Linux, Python 3.14.10, HA 2026.10.4) | **Sucesso — 113 testes, 47 subtestes** |
+| Frontend build | **Sucesso — 38 testes, typecheck, build e bundle reproduzível** |
+
+A execução pós-merge comprova a CI no commit exato da `main`. As contagens de
+testes são da execução do PR `45983936564`, não da execução pós-merge.
 
 ## Validação local complementar
 
@@ -85,8 +101,9 @@ Copiar `custom_components/alexa_ma_skill/` para
 
 Adicionar `https://github.com/flaviocorrea13/alexa-skill` como repositório
 personalizado da categoria **Integração**. O `hacs.json` e o manifesto são
-conformes com o schema do HACS; a **HACS Action foi executada com sucesso** no
-run `45983936564`, com ignores de metadados do GitHub.
+conformes com o schema do HACS; a **HACS Action foi executada com sucesso** nos
+runs `45983936564` (PR) e `46136556843` (main), com ignores de metadados do
+GitHub.
 
 A partir do Home Assistant 2026.11, o HACS é distribuído como **Marketplace**;
 os nomes de menu podem variar. A instalação por repositório personalizado
@@ -117,16 +134,18 @@ foram validados localmente; a tag/digest da imagem upstream foi confirmada no
 GHCR. A `0.2.0` foi instalada e testada em Home Assistant real; a atualização
 `0.1.1 → 0.2.0` pela loja ainda não foi executada.
 
-Enquanto a `0.2.0` não estiver na `main`, a loja e o HACS personalizado
-entregam a versão da `main` (0.1.x). O teste da `0.2.0` deve usar o add-on
-**local** e a integração copiada do mesmo commit, conforme
+A `0.2.0` está na `main` (commit `1be69a8`) e o manifesto declara essa versão. O
+fluxo de instalação/atualização pela loja ainda não foi testado; o HACS instala
+versões publicadas e mantém a `0.1.x` enquanto não houver Release `0.2.0`. Para
+repetir os testes em ambiente isolado, o add-on **local** e a integração copiada
+continuam sendo o caminho descrito em
 [`HAOS-TEST-PLAN.md`](HAOS-TEST-PLAN.md).
 
 ## Pendências para a publicação
 
-1. **Merge e tag.** O PR #1 está aberto e pronto para revisão; a `0.2.0` está
-   no branch `validation/phase-4-ci`, não na `main`. A loja/HACS apontando para
-   `main` ainda entrega a 0.1.x até o merge e a criação da tag/Release.
+1. **Tag e GitHub Release.** O PR #1 foi mesclado por squash em `1be69a8`
+   (28/11/2026) e a `0.2.0` está na `main`, mas ainda não há tag nem Release
+   publicada. Publicar exige autorização explícita do mantenedor.
 2. **Backup e restauração não testados na `0.2.0`.**
 3. **`aarch64` sem execução real.**
 4. **Atualização `0.1.1 → 0.2.0` pela loja não executada.**
@@ -138,8 +157,10 @@ entregam a versão da `main` (0.1.x). O teste da `0.2.0` deve usar o add-on
 ## O que não bloqueia a preparação
 
 - README, DOCS, AGENTS, CHANGELOG e documentos de distribuição estão atualizados.
-- CI, Hassfest e HACS Action aprovados no commit `0a92454` (run
-  `45983936564`), com 113 testes Linux, 47 subtests e 38 testes de frontend.
+- CI, Hassfest e HACS Action aprovados na `main` no run `46136556843`
+  (commit `1be69a8`, 5/5 jobs) e no PR no run `45995177713` (commit `7dc9f0e`,
+  5/5 jobs); as contagens de 113 testes Linux, 47 subtests e 38 testes de
+  frontend são do run `45983936564` (commit `0a92454`).
 - Os seis cenários funcionais principais foram aprovados em Home Assistant real.
 - O validador local cobre metadados, versões, links, LF, segredos e regras de
   tradução equivalentes às que mais quebram o Hassfest.
@@ -147,7 +168,7 @@ entregam a versão da `main` (0.1.x). O teste da `0.2.0` deve usar o add-on
 
 ## Próximo passo permitido
 
-Revisar o PR #1. Depois do merge, criar a tag/Release `v0.2.0` com autorização
-explícita. As validações de `aarch64`, backup/restauração, atualização pela
-loja, options flow/reauth e as capturas de tela continuam recomendadas antes do
-anúncio público amplo.
+Criar a tag e a GitHub Release `v0.2.0` com autorização explícita do mantenedor.
+Antes do anúncio público amplo, concluir as validações de `aarch64`,
+backup/restauração, atualização pela loja, options flow/reauth e as capturas de
+tela.

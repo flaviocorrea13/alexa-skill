@@ -1,7 +1,7 @@
 # Matriz de compatibilidade e validação
 
-**Atualizado em:** 27 de novembro de 2026\
-**Versão candidata:** `0.2.0` (não publicada)\
+**Atualizado em:** 28 de novembro de 2026\
+**Versão:** `0.2.0` (na `main`, não publicada)\
 **Ambiente de preparação:** Windows 11, Python 3.14.10, virtualenv do projeto,
 sem Docker, sem WSL e sem Home Assistant OS local. A instalação real foi feita
 pelo usuário em um Home Assistant separado, com Music Assistant, Echo e conta
@@ -17,16 +17,38 @@ externo. Testes unitários **não** equivalem a validação ponta a ponta.
 > O projeto continua sem suporte oficial a Windows para o harness do Home
 > Assistant.
 
-## 0. CI remoto — GitHub Actions
+## 0. CI pós-merge na `main` — 28/11/2026
 
 | Item | Valor |
 |---|---|
-| Run | [45983936564](https://github.com/flaviocorrea13/alexa-skill/actions/runs/45983936564) |
-| Commit | `0a92454e728bb6a3957abddc4406506b63440c00` |
-| Evento | `pull_request` (PR #1) |
+| Run | [46136556843](https://github.com/flaviocorrea13/alexa-skill/actions/runs/46136556843) |
+| Commit | `1be69a83cb30828ab4b5f364e6d8333dd06d48e6` |
+| Evento / branch | `push` / `main` |
 | Resultado geral | **success — 5/5 jobs** |
 
 | Job | Resultado |
+|---|---|
+| Repository and add-on validation | **Sucesso** |
+| Integration tests (Home Assistant harness) | **Sucesso** — contagem de testes não registrada nesta execução |
+| Frontend build | **Sucesso** |
+| Hassfest | **Sucesso** |
+| HACS validation | **Sucesso** |
+
+Esta execução comprova a CI no commit exato da `main`, posterior ao squash do
+PR #1. Ela não é usada para atribuir contagens de testes.
+
+## 0.1 CI do PR #1 — histórico
+
+| Item | Valor |
+|---|---|
+| Run final | [45995177713](https://github.com/flaviocorrea13/alexa-skill/actions/runs/45995177713) |
+| Commit do run final | `7dc9f0e738f7f998580a08306b00c80be0360e9f` |
+| Resultado do run final | **success — 5/5 jobs** |
+| Run com contagens | [45983936564](https://github.com/flaviocorrea13/alexa-skill/actions/runs/45983936564) |
+| Commit do run com contagens | `0a92454e728bb6a3957abddc4406506b63440c00` |
+| Resultado do run com contagens | **success — 5/5 jobs** |
+
+| Job (run `45983936564`) | Resultado |
 |---|---|
 | Repository and add-on validation | **Sucesso** |
 | Integration tests (Home Assistant harness) | **Sucesso** — 113 testes, 47 subtestes, Linux/Python 3.14.10/HA 2026.10.4 |
@@ -34,8 +56,10 @@ externo. Testes unitários **não** equivalem a validação ponta a ponta.
 | Hassfest | **Sucesso** |
 | HACS validation | **Sucesso** |
 
-> A evidência acima é do commit `0a92454`. Este diff documental posterior exige
-> uma nova execução da CI no commit final antes da publicação.
+> As contagens de testes são do run `45983936564`, no commit `0a92454`. O run
+> final do PR (`45995177713`, commit `7dc9f0e`) aprovou os cinco jobs sem que as
+> contagens fossem registradas nesta matriz. O commit `1be69a8` na `main` foi
+> validado pelo run pós-merge `46136556843`.
 
 ## 1. Testes automatizados locais
 
@@ -64,12 +88,12 @@ externo. Testes unitários **não** equivalem a validação ponta a ponta.
 
 | Verificação | Ferramenta | Estado | Evidência | Pendência |
 |---|---|---|---|---|
-| Workflow de CI | `.github/workflows/ci.yml` | **EXECUTADO — SUCESSO** | run 45983936564 no commit `0a92454`; 5 jobs aprovados; actionlint também passou | — |
+| Workflow de CI | `.github/workflows/ci.yml` | **EXECUTADO — SUCESSO** | runs `45983936564` (PR) e `46136556843` (main, commit `1be69a8`); 5 jobs aprovados em ambos; actionlint também passou | — |
 | Auditoria estática do Hassfest | Código do Hassfest (`2026.10.4`) | **CONCLUÍDO** | ordem do manifesto e URLs em traduções corrigidas | — |
 | **Hassfest (plugins oficiais)** | HA Core `2026.10.4`, `scripts/run_hassfest_subset.py` | **PARCIAL — 0 erros** | 10 plugins, 1 integração, 0 erros | — |
-| Hassfest oficial | `ghcr.io/home-assistant/hassfest` | **EXECUTADO — SUCESSO** | job `hassfest` do run 45983936564 | — |
+| Hassfest oficial | `ghcr.io/home-assistant/hassfest` | **EXECUTADO — SUCESSO** | jobs `hassfest` dos runs `45983936564` e `46136556843` | — |
 | Auditoria estática do HACS | Schemas/documentação oficiais | **CONCLUÍDO** | `hacs.json`/manifesto conformes; `ignore` corrigido | `brand/icon.png` e release para catálogo padrão |
-| HACS Action oficial | `hacs/action` | **EXECUTADO — SUCESSO** | job `hacs` do run 45983936564, com ignores de metadados do GitHub | Catálogo padrão exige Action sem ignores, brand e release |
+| HACS Action oficial | `hacs/action` | **EXECUTADO — SUCESSO** | jobs `hacs` dos runs `45983936564` e `46136556843`, com ignores de metadados do GitHub | Catálogo padrão exige Action sem ignores, brand e release |
 | Frontend | Rollup/TypeScript/Lit | **EXECUTADO — SUCESSO** | job `frontend`: 38 testes, typecheck, build e bundle reproduzível | — |
 | Build do add-on | Docker/Supervisor | **PARCIAL — OK no HA real** | Build pelo Supervisor na instalação real do usuário; sem Docker no ambiente local e sem job de build na CI | Adicionar build automatizado, se desejado |
 | Build multi-arquitetura | CI/Supervisor | **PARCIAL** | Instalação real com arquitetura não registrada; `aarch64` não testado em execução | Registrar a arquitetura e validar `aarch64` |
@@ -91,10 +115,11 @@ Os seis cenários abaixo foram executados pelo **usuário** em uma instalação 
 do Home Assistant com a versão `0.2.0`. Eles são evidência manual e **não** fazem
 parte da CI.
 
-> Para testar a `0.2.0` no HAOS, não use a loja/HACS apontando para `main`: eles
-> entregam a versão da `main` (0.1.x). O roteiro em
-> [`HAOS-TEST-PLAN.md`](HAOS-TEST-PLAN.md) instala o add-on **local** e a
-> integração copiada do commit `0a92454`.
+> Para repetir a validação em ambiente isolado, use o add-on local e a
+> integração copiada do commit indicado em
+> [`HAOS-TEST-PLAN.md`](HAOS-TEST-PLAN.md). O manifesto da `main` declara
+> `0.2.0`, mas o fluxo de instalação/atualização pela loja ainda não foi testado;
+> o HACS mantém a última versão publicada (0.1.x) até a Release `0.2.0`.
 
 | Cenário executado pelo usuário | Versão | Ambiente | Resultado | Evidência |
 |---|---|---|---|---|
@@ -123,9 +148,12 @@ parte da CI.
 |---|---|---|---|
 | Home Assistant mínimo | `2026.10.4` (`hacs.json`) | Bibliotecas 2026.10.x no CI; HA real em versão não registrada | **PARCIAL** — versão real do HA não documentada |
 | Music Assistant | sem versão mínima declarada | Integração real observada, versão não registrada | **PENDENTE** — não há versão mínima comprovada |
-| Add-on | `0.2.0` candidata | `0.2.0` instalada e testada em HA real; atualização pela loja pendente | **PARCIAL** — falta atualização `0.1.1 → 0.2.0` e `aarch64` |
-| Integração | `0.2.0` candidata | 113 testes no CI Linux + 38 frontend + 6 cenários manuais; painel validado | **PARCIAL** — falta options flow/reauth E2E |
+| Add-on | `0.2.0` na `main` (squash `1be69a8`), sem tag/Release | `0.2.0` instalada e testada em HA real; CI pós-merge aprovada na `main`; atualização pela loja pendente | **PARCIAL** — falta atualização `0.1.1 → 0.2.0` e `aarch64` |
+| Integração | `0.2.0` na `main`, sem tag/Release | 113 testes no CI Linux (run `45983936564`) + 38 frontend + 6 cenários manuais; painel validado | **PARCIAL** — falta options flow/reauth E2E |
 | Arquiteturas | `amd64`, `aarch64` (`config.yaml`) | Execução real em HA (arquitetura não registrada); índice OCI contém `amd64` e `arm64`; `aarch64` sem execução | **PARCIAL** — não declarar `aarch64` como validada |
+
+A execução pós-merge `46136556843` comprova a CI no commit `1be69a8` da `main`;
+as contagens de testes permanecem referenciadas ao run `45983936564`, do PR.
 
 ### Arquiteturas em níveis
 

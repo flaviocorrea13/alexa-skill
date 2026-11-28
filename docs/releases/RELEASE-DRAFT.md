@@ -6,6 +6,14 @@
 > [`../DISTRIBUTION-READINESS.md`](../DISTRIBUTION-READINESS.md) e de
 > autorização explícita do mantenedor.
 
+## Estado da integração
+
+- PR #1 mesclado por **Squash and merge** em 28/11/2026.
+- Commit na `main`: `1be69a83cb30828ab4b5f364e6d8333dd06d48e6`.
+- CI pós-merge na `main`: run `46136556843`, **5/5 jobs aprovados**.
+- Run final do PR: `45995177713` (commit `7dc9f0e`), **5/5 jobs aprovados**.
+- Tag e GitHub Release `0.2.0`: **ainda não publicadas**.
+
 ## Título sugerido
 
 `Alexa MA Skill 0.2.0 — setup assistido, integração opcional, painel administrativo e preparação para distribuição`
@@ -116,10 +124,12 @@ checklist de 16 etapas e um painel administrativo somente leitura.
 
 ## Pendências de validação antes da publicação
 
-- CI, Hassfest e HACS Action: **aprovados** no run `45983936564`, commit
-  `0a92454`, 5/5 jobs.
-- `pytest` Linux: **113 testes e 47 subtestes aprovados**; frontend com **38
-  testes**.
+- PR #1: **mesclado** por squash em `1be69a8` (28/11/2026); a `0.2.0` está na
+  `main`.
+- CI pós-merge na `main`: **aprovada** no run `46136556843`, 5/5 jobs.
+- CI do PR: **aprovada** no run `45995177713` (commit `7dc9f0e`), 5/5 jobs;
+  **113 testes Linux e 47 subtestes** e **38 testes de frontend** registrados no
+  run `45983936564` (commit `0a92454`).
 - Instalação e fluxo principal da `0.2.0`: **aprovados pelo usuário em HA real**,
   incluindo os seis cenários funcionais.
 - Atualização `0.1.1 → 0.2.0` pela loja.
@@ -127,12 +137,12 @@ checklist de 16 etapas e um painel administrativo somente leitura.
 - Options flow/reauth E2E e estados de erro/reconexão do painel.
 - `brand/icon.png` e uma Release completa para o catálogo padrão do HACS.
 - Captura das screenshots reais sem dados sensíveis.
-- Merge do PR #1 e criação da tag/Release.
+- Criação da tag e da GitHub Release `v0.2.0`, com autorização explícita.
 
 ## Checklist pré-publicação
 
-- [ ] CI verde no commit **final** da release (o run `45983936564` aprovou
-  `0a92454`; repetir após o diff documental).
+- [ ] CI verde no commit **final** da release (o run `46136556843` aprovou a
+  `main` em `1be69a8`; repetir após este diff documental).
 - [ ] Hassfest verde no commit final.
 - [ ] HACS Action verde no commit final.
 - [ ] `pytest` completo aprovado em Linux no commit final.
