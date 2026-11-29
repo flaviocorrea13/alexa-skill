@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import json
 import unittest
+from dataclasses import replace
 from datetime import UTC, datetime
 from types import SimpleNamespace
 from typing import Any, ClassVar
@@ -51,6 +52,7 @@ try:
         TO_REDACT,
         _coordinator_data,
         _mask_skill_id_fields,
+        _safe_endpoint_url,
         async_get_config_entry_diagnostics,
     )
     from custom_components.alexa_ma_skill.https import _skill_status_ok
@@ -1462,8 +1464,436 @@ class DiagnosticsMaskingTest(unittest.TestCase):
             "super-secret",
         ):
             self.assertNotIn(secret, serialized)
-        self.assertIn("REDACTED", serialized)
         self.assertTrue(TO_REDACT)
+
+    def test_allowlists_drop_unknown_and_secret_fields(self) -> None:
+        entry = SimpleNamespace(
+            entry_id="entry-allowlist",
+            data={
+                "managed": True,
+                "skill_hostname": "skill.example.test",
+                "username": "panel-user",
+                "password": self.PASSWORD,
+                "ma_api_token": self.TOKEN,
+                "future_api_secret": "future-secret-value",
+            },
+            options={
+                "locale": "pt-BR",
+                "skill_id": GOOD_ID,
+                "session_cookie": "session-cookie-value",
+                "authorization_header": "Bearer authorization-value",
+            },
+        )
+        runtime = SimpleNamespace(
+            coordinator=SimpleNamespace(data=_data()),
+            supervisor=SimpleNamespace(manager_ready=False),
+        )
+        hass = SimpleNamespace(data={DOMAIN: {entry.entry_id: runtime}})
+
+        result = asyncio.run(async_get_config_entry_diagnostics(hass, entry))
+
+        self.assertIs(result["entry"]["data"]["managed"], True)
+        self.assertEqual(
+            result["entry"]["data"]["skill_hostname"], "skill.example.test"
+        )
+        self.assertEqual(result["entry"]["options"]["locale"], "pt-BR")
+        self.assertEqual(result["entry"]["options"]["skill_id"], mask_skill_id(GOOD_ID))
+        for key in ("username", "password", "ma_api_token", "future_api_secret"):
+            self.assertNotIn(key, result["entry"]["data"])
+        for key in ("session_cookie", "authorization_header"):
+            self.assertNotIn(key, result["entry"]["options"])
+
+        serialized = json.dumps(result, default=str)
+        for secret in (
+            "panel-user",
+            self.PASSWORD,
+            self.TOKEN,
+            "future-secret-value",
+            "session-cookie-value",
+            "authorization-value",
+        ):
+            self.assertNotIn(secret, serialized)
+
+    def test_addon_options_are_allowlisted_and_skill_id_is_masked(self) -> None:
+        info = SimpleNamespace(
+            hostname="local-alexa-ma-skill",
+            version="0.2.0",
+            state="started",
+            options={
+                "SKILL_HOSTNAME": "skill.example.test",
+                "LOCALE": "pt-BR",
+                "SKILL_ID": GOOD_ID,
+                "APP_USERNAME": "panel-user",
+                "APP_PASSWORD": self.PASSWORD,
+                "MA_API_TOKEN": self.TOKEN,
+                "FUTURE_SECRET": "future-secret-value",
+            },
+        )
+
+        class FakeSupervisor:
+            manager_ready = True
+
+            async def async_get_info(self):
+                return info
+
+        entry = SimpleNamespace(entry_id="entry-addon", data={}, options={})
+        runtime = SimpleNamespace(
+            coordinator=SimpleNamespace(data=None),
+            supervisor=FakeSupervisor(),
+        )
+        hass = SimpleNamespace(data={DOMAIN: {entry.entry_id: runtime}})
+
+        result = asyncio.run(async_get_config_entry_diagnostics(hass, entry))
+
+        self.assertIs(result["addon"]["available"], True)
+        self.assertEqual(result["addon"]["hostname"], "local-alexa-ma-skill")
+        self.assertEqual(result["addon"]["version"], "0.2.0")
+        self.assertEqual(result["addon"]["state"], "started")
+        options = result["addon"]["options"]
+        self.assertEqual(options["SKILL_HOSTNAME"], "skill.example.test")
+        self.assertEqual(options["LOCALE"], "pt-BR")
+        self.assertEqual(options["SKILL_ID"], mask_skill_id(GOOD_ID))
+        for key in ("APP_USERNAME", "APP_PASSWORD", "MA_API_TOKEN", "FUTURE_SECRET"):
+            self.assertNotIn(key, options)
+
+        serialized = json.dumps(result, default=str)
+        for secret in (
+            "panel-user",
+            self.PASSWORD,
+            self.TOKEN,
+            "future-secret-value",
+            GOOD_ID,
+        ):
+            self.assertNotIn(secret, serialized)
+
+    def test_ma_api_details_are_allowlisted_and_streams_are_not_exported(self) -> None:
+        base = _data()
+        detailed = replace(
+            base.detailed,
+            ma_api_details={
+                "connected": True,
+                "state": "playing",
+                "volume": 42,
+                "streamUrl": "https://example.test/stream?token=stream-secret",
+                "audioSources": "https://example.test/audio?token=audio-secret",
+                "future_api_secret": "future-secret-value",
+                "session_cookie": "session-cookie-value",
+                "authorization_header": "Bearer authorization-value",
+            },
+            stream_url="https://example.test/stream?token=stream-secret",
+        )
+        payload = _coordinator_data(replace(base, detailed=detailed))
+
+        self.assertEqual(
+            payload["detailed"]["ma_api_details"],
+            {"connected": True, "state": "playing", "volume": 42},
+        )
+        self.assertNotIn("stream_url", payload["detailed"])
+        self.assertTrue(payload["stream_url_present"])
+
+        serialized = json.dumps(payload, default=str)
+        for value in (
+            "stream-secret",
+            "audio-secret",
+            "future-secret-value",
+            "session-cookie-value",
+            "authorization-value",
+            "streamUrl",
+            "audioSources",
+            "future_api_secret",
+            "session_cookie",
+            "authorization_header",
+        ):
+            self.assertNotIn(value, serialized)
+
+    def test_ma_api_details_without_known_fields_are_none(self) -> None:
+        base = _data()
+        detailed = replace(
+            base.detailed,
+            ma_api_details={"future_api_secret": "future-secret-value"},
+        )
+        payload = _coordinator_data(replace(base, detailed=detailed))
+        self.assertIsNone(payload["detailed"]["ma_api_details"])
+
+    def test_detailed_error_is_reduced_to_presence_only(self) -> None:
+        sensitive = (
+            "Connection error accessing https://user:pass@192.168.1.50:5000"
+            "/status?token=detailed-token at homeassistant.local"
+        )
+        payload = _coordinator_data(_data(detailed_error=sensitive))
+
+        self.assertIs(payload["detailed_error_present"], True)
+        self.assertNotIn("detailed_error", payload)
+
+        serialized = json.dumps(payload, default=str)
+        for value in (
+            "detailed-token",
+            "192.168.1.50",
+            "homeassistant.local",
+            "user:pass",
+            "https://",
+        ):
+            self.assertNotIn(value, serialized)
+
+        clean = _coordinator_data(_data(detailed_error=None))
+        self.assertIs(clean["detailed_error_present"], False)
+
+    def test_ma_api_url_is_reduced_to_origin(self) -> None:
+        entry = SimpleNamespace(
+            entry_id="entry-url",
+            data={
+                "ma_api_url": "wss://192.168.1.50:8095/ws?token=url-secret#frag",
+            },
+            options={
+                "ma_api_url": "ws://user:pass@example.test:8095/ws?token=x",
+                "skill_hostname": "skill.test",
+            },
+        )
+        runtime = SimpleNamespace(
+            coordinator=SimpleNamespace(data=None),
+            supervisor=SimpleNamespace(manager_ready=False),
+        )
+        hass = SimpleNamespace(data={DOMAIN: {entry.entry_id: runtime}})
+
+        result = asyncio.run(async_get_config_entry_diagnostics(hass, entry))
+
+        self.assertEqual(
+            result["entry"]["data"]["ma_api_url"], "wss://192.168.1.50:8095"
+        )
+        self.assertNotIn("ma_api_url", result["entry"]["options"])
+
+        serialized = json.dumps(result, default=str)
+        for value in ("url-secret", "frag", "/ws", "user:pass", "example.test"):
+            self.assertNotIn(value, serialized)
+
+    def test_invalid_ma_api_url_fields_are_omitted(self) -> None:
+        entry = SimpleNamespace(
+            entry_id="entry-invalid-url",
+            data={"ma_api_url": "not-a-url"},
+            options={"ma_api_url": "ftp://example.test/path"},
+        )
+        runtime = SimpleNamespace(
+            coordinator=SimpleNamespace(data=None),
+            supervisor=SimpleNamespace(manager_ready=False),
+        )
+        hass = SimpleNamespace(data={DOMAIN: {entry.entry_id: runtime}})
+
+        result = asyncio.run(async_get_config_entry_diagnostics(hass, entry))
+
+        self.assertNotIn("ma_api_url", result["entry"]["data"])
+        self.assertNotIn("ma_api_url", result["entry"]["options"])
+
+    def test_addon_ma_api_url_is_reduced_to_origin(self) -> None:
+        info = SimpleNamespace(
+            hostname="local-alexa-ma-skill",
+            version="0.2.0",
+            state="started",
+            options={
+                "MA_API_URL": "ws://192.168.1.50:8095/ws?token=addon-secret#x",
+                "APP_PASSWORD": self.PASSWORD,
+                "MA_API_TOKEN": self.TOKEN,
+            },
+        )
+
+        class FakeSupervisor:
+            manager_ready = True
+
+            async def async_get_info(self):
+                return info
+
+        entry = SimpleNamespace(entry_id="entry-addon-url", data={}, options={})
+        runtime = SimpleNamespace(
+            coordinator=SimpleNamespace(data=None),
+            supervisor=FakeSupervisor(),
+        )
+        hass = SimpleNamespace(data={DOMAIN: {entry.entry_id: runtime}})
+
+        result = asyncio.run(async_get_config_entry_diagnostics(hass, entry))
+
+        self.assertEqual(
+            result["addon"]["options"]["MA_API_URL"], "ws://192.168.1.50:8095"
+        )
+        serialized = json.dumps(result, default=str)
+        for value in ("addon-secret", self.PASSWORD, self.TOKEN):
+            self.assertNotIn(value, serialized)
+
+    def test_safe_endpoint_url_rejects_invalid_hostnames(self) -> None:
+        invalid = (
+            "ws://host\x00:8095",
+            "ws://ho\x01st:8095",
+            "ws://host\x1f:8095",
+            "ws://host\x7f:8095",
+            "ws://host\\evil:8095",
+            "ws://ho st:8095",
+            "ws://host%2Fpath:8095",
+            "ws://host:0/x",
+            "ws://host:65536/x",
+            "ws://:8095",
+            "ws://host..:8095",
+            "ws://-host:8095",
+            "ws://host_name:8095",
+            "ws://999.1.1.1:8095",
+            "http://@host:5000",
+            "http://:password@host:5000",
+            "http://user@host:5000",
+            "not-a-url",
+            "ftp://host/x",
+        )
+        for value in invalid:
+            self.assertIsNone(_safe_endpoint_url(value), repr(value))
+
+    def test_safe_endpoint_url_accepts_ips_and_local_names(self) -> None:
+        self.assertEqual(
+            _safe_endpoint_url("ws://127.0.0.1:8095/ws?token=x#f"),
+            "ws://127.0.0.1:8095",
+        )
+        self.assertEqual(
+            _safe_endpoint_url("wss://[2001:db8::1]:8095/ws?token=x"),
+            "wss://[2001:db8::1]:8095",
+        )
+        self.assertEqual(
+            _safe_endpoint_url("ws://local-alexa-ma-skill:8095"),
+            "ws://local-alexa-ma-skill:8095",
+        )
+        self.assertEqual(
+            _safe_endpoint_url("https://host.test:443/path"),
+            "https://host.test:443",
+        )
+
+    def test_base_url_is_reduced_to_origin(self) -> None:
+        entry = SimpleNamespace(
+            entry_id="entry-base-url",
+            data={
+                "base_url": "http://192.168.1.50:5000/?token=base-secret#frag",
+            },
+            options={
+                "base_url": "https://homeassistant.local:8123/path?token=x",
+            },
+        )
+        runtime = SimpleNamespace(
+            coordinator=SimpleNamespace(data=None),
+            supervisor=SimpleNamespace(manager_ready=False),
+        )
+        hass = SimpleNamespace(data={DOMAIN: {entry.entry_id: runtime}})
+
+        result = asyncio.run(async_get_config_entry_diagnostics(hass, entry))
+
+        self.assertEqual(
+            result["entry"]["data"]["base_url"], "http://192.168.1.50:5000"
+        )
+        self.assertEqual(
+            result["entry"]["options"]["base_url"],
+            "https://homeassistant.local:8123",
+        )
+        serialized = json.dumps(result, default=str)
+        for value in ("base-secret", "frag", "?token", "/path"):
+            self.assertNotIn(value, serialized)
+
+    def test_base_url_invalid_values_are_omitted(self) -> None:
+        invalid = (
+            "http://user:pass@host:5000",
+            "ws://host:8095/ws",
+            "wss://host:8095/ws",
+            "ftp://host:5000",
+            "http://host\x00:5000",
+        )
+        for value in invalid:
+            entry = SimpleNamespace(
+                entry_id="entry-invalid-base-url",
+                data={"base_url": value},
+                options={"base_url": value},
+            )
+            runtime = SimpleNamespace(
+                coordinator=SimpleNamespace(data=None),
+                supervisor=SimpleNamespace(manager_ready=False),
+            )
+            hass = SimpleNamespace(data={DOMAIN: {entry.entry_id: runtime}})
+            result = asyncio.run(async_get_config_entry_diagnostics(hass, entry))
+            self.assertNotIn("base_url", result["entry"]["data"], repr(value))
+            self.assertNotIn("base_url", result["entry"]["options"], repr(value))
+
+    def test_base_url_valid_http_schemes_are_preserved(self) -> None:
+        entry = SimpleNamespace(
+            entry_id="entry-valid-base-url",
+            data={"base_url": "http://10.0.0.2:5000"},
+            options={"base_url": "https://ha.local:8123"},
+        )
+        runtime = SimpleNamespace(
+            coordinator=SimpleNamespace(data=None),
+            supervisor=SimpleNamespace(manager_ready=False),
+        )
+        hass = SimpleNamespace(data={DOMAIN: {entry.entry_id: runtime}})
+
+        result = asyncio.run(async_get_config_entry_diagnostics(hass, entry))
+
+        self.assertEqual(result["entry"]["data"]["base_url"], "http://10.0.0.2:5000")
+        self.assertEqual(
+            result["entry"]["options"]["base_url"], "https://ha.local:8123"
+        )
+
+    def test_ma_api_details_reject_invalid_typed_values(self) -> None:
+        base = _data()
+        invalid_details = (
+            {"connected": "true"},
+            {"connected": 1},
+            {"volume": 101},
+            {"volume": -1},
+            {"volume": True},
+            {"volume": "50"},
+            {"muted": 1},
+            {"muted": "false"},
+            {"state": "playing?token=state-secret"},
+            {"state": "Playing"},
+        )
+        for details in invalid_details:
+            detailed = replace(base.detailed, ma_api_details=details)
+            payload = _coordinator_data(replace(base, detailed=detailed))
+            self.assertIsNone(payload["detailed"]["ma_api_details"])
+            self.assertNotIn("state-secret", json.dumps(payload, default=str))
+
+    def test_ma_api_details_drop_player_and_stream_fields(self) -> None:
+        base = _data()
+        detailed = replace(
+            base.detailed,
+            ma_api_details={
+                "player": "https://example.test/?token=player-secret",
+                "player_id": "A" * 500,
+                "streamUrl": "https://example.test/stream?token=stream-secret",
+                "audioSources": "https://example.test/audio?token=audio-secret",
+            },
+        )
+        payload = _coordinator_data(replace(base, detailed=detailed))
+
+        self.assertIsNone(payload["detailed"]["ma_api_details"])
+
+        serialized = json.dumps(payload, default=str)
+        for value in (
+            "player-secret",
+            "stream-secret",
+            "audio-secret",
+            "A" * 50,
+        ):
+            self.assertNotIn(value, serialized)
+
+    def test_ma_api_details_keep_valid_typed_values(self) -> None:
+        base = _data()
+        detailed = replace(
+            base.detailed,
+            ma_api_details={
+                "connected": True,
+                "volume": 55,
+                "muted": False,
+                "state": "paused",
+                "player": "Sala",
+                "player_id": "arbitrary-player-id",
+            },
+        )
+        payload = _coordinator_data(replace(base, detailed=detailed))
+
+        self.assertEqual(
+            payload["detailed"]["ma_api_details"],
+            {"connected": True, "volume": 55, "muted": False, "state": "paused"},
+        )
 
 
 @unittest.skipUnless(HA_AVAILABLE, "Home Assistant libraries are not installed")
