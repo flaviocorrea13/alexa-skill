@@ -17,7 +17,7 @@ externo. Testes unitários **não** equivalem a validação ponta a ponta.
 > O projeto continua sem suporte oficial a Windows para o harness do Home
 > Assistant.
 
-## 0. CI atual na `main`
+## 0. CI do código `0.2.0` (commit `9efd72b`)
 
 | Item | Valor |
 |---|---|
@@ -34,8 +34,9 @@ externo. Testes unitários **não** equivalem a validação ponta a ponta.
 | Hassfest | **Sucesso** |
 | HACS validation | **Sucesso** (com ignores `brands`, `description`, `issues`, `topics`) |
 
-Esta execução comprova a CI no commit `9efd72b` da `main`. Ela não é usada para
-atribuir contagens de testes.
+O run `46273045654` valida o código no commit `9efd72b`. O commit documental
+`db5e3b8` passou nos cinco jobs do run `46332248149`; ele não altera o código e
+não é usado para atribuir contagens de testes.
 
 ## 0.1 CI do PR #1 — histórico
 
@@ -58,7 +59,7 @@ atribuir contagens de testes.
 
 > As contagens de testes são do run `45983936564`, no commit `0a92454`. O run
 > final do PR (`45995177713`, commit `7dc9f0e`) aprovou os cinco jobs sem que as
-> contagens fossem registradas nesta matriz. O commit `9efd72b` na `main` foi
+> contagens fossem registradas nesta matriz. O commit de código `9efd72b` foi
 > validado pelo run `46273045654`.
 
 ## 1. Testes automatizados locais
@@ -88,12 +89,12 @@ atribuir contagens de testes.
 
 | Verificação | Ferramenta | Estado | Evidência | Pendência |
 |---|---|---|---|---|
-| Workflow de CI | `.github/workflows/ci.yml` | **EXECUTADO — SUCESSO** | runs `45983936564` (PR) e `46273045654` (main, commit `9efd72b`); 5 jobs aprovados em ambos; actionlint também passou | — |
+| Workflow de CI | `.github/workflows/ci.yml` | **EXECUTADO — SUCESSO** | runs `45983936564` (PR), `46273045654` (código) e `46332248149` (documentação); 5 jobs aprovados em todos; actionlint também passou | — |
 | Auditoria estática do Hassfest | Código do Hassfest (`2026.10.4`) | **CONCLUÍDO** | ordem do manifesto e URLs em traduções corrigidas | — |
 | **Hassfest (plugins oficiais)** | HA Core `2026.10.4`, `scripts/run_hassfest_subset.py` | **PARCIAL — 0 erros** | 10 plugins, 1 integração, 0 erros | — |
-| Hassfest oficial | `ghcr.io/home-assistant/hassfest` | **EXECUTADO — SUCESSO** | jobs `hassfest` dos runs `45983936564` e `46273045654` | — |
+| Hassfest oficial | `ghcr.io/home-assistant/hassfest` | **EXECUTADO — SUCESSO** | jobs `hassfest` dos runs `45983936564`, `46273045654` e `46332248149` | — |
 | Auditoria estática do HACS | Schemas/documentação oficiais | **CONCLUÍDO** | `hacs.json`/manifesto conformes; `ignore` corrigido | `brand/icon.png` e release para catálogo padrão |
-| HACS Action oficial | `hacs/action` | **EXECUTADO — SUCESSO** | jobs `hacs` dos runs `45983936564` e `46273045654`, com ignores `brands`, `description`, `issues`, `topics` | Catálogo padrão exige Action sem ignores, brand e release |
+| HACS Action oficial | `hacs/action` | **EXECUTADO — SUCESSO** | jobs `hacs` dos runs `45983936564`, `46273045654` e `46332248149`, com ignores `brands`, `description`, `issues`, `topics` | Catálogo padrão exige Action sem ignores, brand e release |
 | Frontend | Rollup/TypeScript/Lit | **EXECUTADO — SUCESSO** | job `frontend`: 38 testes, typecheck, build e bundle reproduzível | — |
 | Build do add-on | Docker/Supervisor | **PARCIAL — OK no HA real** | Build pelo Supervisor na instalação real do usuário; sem Docker no ambiente local e sem job de build na CI | Adicionar build automatizado, se desejado |
 | Build multi-arquitetura | CI/Supervisor | **PARCIAL** | Instalação real com arquitetura não registrada; `aarch64` não testado em execução | Registrar a arquitetura e validar `aarch64` |
@@ -149,11 +150,11 @@ parte da CI.
 |---|---|---|---|
 | Home Assistant mínimo | `2026.10.4` (`hacs.json`) | Bibliotecas 2026.10.x no CI; HA real em versão não registrada | **PARCIAL** — versão real do HA não documentada |
 | Music Assistant | sem versão mínima declarada | Integração real observada, versão não registrada | **PENDENTE** — não há versão mínima comprovada |
-| Add-on | `0.2.0` na `main` (squash `1be69a8`), sem tag/Release | `0.2.0` instalada e testada em HA real; CI atual aprovada no commit `9efd72b`; atualização pela loja pendente | **PARCIAL** — falta atualização `0.1.1 → 0.2.0` e `aarch64` |
+| Add-on | `0.2.0` na `main` (squash `1be69a8`), sem tag/Release | `0.2.0` instalada e testada em HA real; CI do código aprovada no commit `9efd72b`; atualização pela loja pendente | **PARCIAL** — falta atualização `0.1.1 → 0.2.0` e `aarch64` |
 | Integração | `0.2.0` na `main`, sem tag/Release | 113 testes no CI Linux (run `45983936564`) + 38 frontend + 6 cenários manuais; painel validado; instalação via HACS não testada | **PARCIAL** — falta options flow/reauth E2E e teste de instalação HACS |
 | Arquiteturas | `amd64`, `aarch64` (`config.yaml`) | Execução real em HA (arquitetura não registrada); índice OCI contém `amd64` e `arm64`; `aarch64` sem execução | **PARCIAL** — não declarar `aarch64` como validada |
 
-A execução atual `46273045654` comprova a CI no commit `9efd72b` da `main`; as
+A execução `46273045654` comprova a CI no commit de código `9efd72b`; as
 contagens de testes permanecem referenciadas ao run `45983936564`, do PR.
 
 ### Arquiteturas em níveis

@@ -10,8 +10,11 @@
 
 - PR #1 mesclado por **Squash and merge** em 28/11/2026.
 - Commit do merge na `main`: `1be69a83cb30828ab4b5f364e6d8333dd06d48e6`.
-- Commit atual da `main`: `9efd72ba6e54d5e593ed9ab81422c287ff563700`.
-- CI atual na `main`: run `46273045654`, **5/5 jobs aprovados**.
+- Último commit funcional (código): `9efd72ba6e54d5e593ed9ab81422c287ff563700`;
+  o add-on não teve alteração funcional após o squash.
+- Commit documental revisado: `db5e3b89b0d153ef1edc437bed55f00ac47bf713`.
+- CI do código: run `46273045654`, **5/5 jobs aprovados**.
+- CI do commit documental: run `46332248149`, **5/5 jobs aprovados**.
 - Run final do PR: `45995177713` (commit `7dc9f0e`), **5/5 jobs aprovados**.
 - Tag e GitHub Release `0.2.0`: **ainda não publicadas**.
 - Instalação via HACS personalizado: **não testada**.
@@ -128,8 +131,9 @@ checklist de 16 etapas e um painel administrativo somente leitura.
 
 - PR #1: **mesclado** por squash em `1be69a8` (28/11/2026); a `0.2.0` está na
   `main`.
-- CI atual na `main`: **aprovada** no run `46273045654` (commit `9efd72b`),
-  5/5 jobs.
+- CI do código: **aprovada** no run `46273045654` (commit `9efd72b`), 5/5 jobs.
+- CI do commit documental: **aprovada** no run `46332248149` (commit
+  `db5e3b8`), 5/5 jobs.
 - CI do PR: **aprovada** no run `45995177713` (commit `7dc9f0e`), 5/5 jobs;
   **113 testes Linux e 47 subtestes** e **38 testes de frontend** registrados no
   run `45983936564` (commit `0a92454`).
@@ -147,8 +151,9 @@ checklist de 16 etapas e um painel administrativo somente leitura.
 
 ## Checklist pré-publicação
 
-- [ ] CI verde no commit **final** da release (o run `46273045654` aprovou a
-  `main` em `9efd72b`; repetir após este diff documental).
+- [ ] CI verde no commit **final** da release (o run `46273045654` aprovou o
+  código em `9efd72b` e o run `46332248149` aprovou a documentação em
+  `db5e3b8`; repetir após este diff).
 - [ ] Hassfest verde no commit final.
 - [ ] HACS Action verde no commit final, sem ignores, para o catálogo oficial.
 - [ ] `pytest` completo aprovado em Linux no commit final.

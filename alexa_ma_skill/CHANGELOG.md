@@ -104,9 +104,10 @@ descritas em `docs/DISTRIBUTION-READINESS.md`.
 
 ### Validação automatizada
 
-- CI do GitHub Actions aprovada na `main` no commit `9efd72b` (run
-  `46273045654`): 5 jobs. As contagens de 113 testes Linux/HA, 47 subtests e 38
-  testes de frontend são da execução `45983936564` (commit `0a92454`).
+- CI do GitHub Actions do código `0.2.0` aprovada no commit `9efd72b` (run
+  `46273045654`): 5 jobs. O commit documental `db5e3b8` também passou nos cinco
+  jobs (run `46332248149`). As contagens de 113 testes Linux/HA, 47 subtests e
+  38 testes de frontend são da execução `45983936564` (commit `0a92454`).
 - Validação local suplementar no Windows: 112 testes aprovados, 1 ignorado e 47
   subtests; typecheck, Ruff, formatação, `compileall`, `bash -n` e
   `validate_repo.py` aprovados.

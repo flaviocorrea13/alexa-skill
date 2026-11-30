@@ -2,9 +2,10 @@
 
 **Data:** 29 de novembro de 2026\
 **Versão:** `0.2.0` (na `main`, não publicada)\
-**Decisão:** **PREPARAÇÃO AVANÇADA, PUBLICAÇÃO PENDENTE.** O código da `0.2.0`
-está na `main` (squash do PR #1 em `1be69a8`; commit atual `9efd72b`) e a CI
-atual aprovou os cinco jobs no run `46273045654`. A publicação formal ainda
+**Decisão:** **PREPARAÇÃO AVANÇADA, PUBLICAÇÃO PENDENTE.** O último commit
+funcional da `0.2.0` é `9efd72b` (integração e testes; CI `46273045654`, 5/5) e
+o commit documental revisado é `db5e3b8` (CI `46332248149`, 5/5). O add-on não
+teve alteração funcional após o squash `1be69a8`. A publicação formal ainda
 depende de tag e GitHub Release, com autorização explícita do mantenedor, e das
 pendências listadas abaixo: `aarch64`, backup/restauração, atualização pela
 loja, options flow/reauth E2E, WAF externo, screenshots, instalação via HACS,
@@ -16,15 +17,15 @@ teste executado.
 | # | Item | Estado | Evidência | O que falta |
 |---|---|---|---|---|
 | 1 | Auditoria das Etapas 1, 2 e 3 | **CONCLUÍDO** | matriz de validação e auditoria interna registrada no plano de publicação (mantido fora do PR) | — |
-| 2 | Bloqueios críticos resolvidos | **CONCLUÍDO** | CI, Hassfest e HACS Action (com ignores) aprovados; nenhum bloqueio de segurança/instalação encontrado | Revalidar após alterações |
+| 2 | Bloqueios críticos resolvidos | **CONCLUÍDO** | CI, Hassfest e HACS Action (com ignores) aprovados; nenhum bloqueador crítico de segurança nos artefatos revisados. As pendências de distribuição (tag/Release, loja, HACS, `aarch64`/backup) continuam listadas abaixo | Revalidar após alterações |
 | 3 | README público revisado | **CONCLUÍDO** | `README.md` reestruturado | — |
 | 4 | Documentação técnica coerente | **CONCLUÍDO** | `DOCS.md`, `AGENTS.md` e `docs/` revisados | Repetir após cada mudança funcional |
 | 5 | CHANGELOG atualizado | **CONCLUÍDO** | `CHANGELOG.md` com `0.2.0` (não publicado), painel, licença Lit e validações | Publicar após validação |
 | 6 | Versões consistentes | **CONCLUÍDO** | `config.yaml`, `manifest.json` e CHANGELOG em `0.2.0`; validadas por `scripts/validate_repo.py` | — |
-| 7 | Manifestos validados | **CONCLUÍDO** | Hassfest oficial aprovado nos runs `45983936564` (PR) e `46273045654` (main) | — |
-| 8 | CI configurada e executada | **CONCLUÍDO** | 5 jobs aprovados no run `46273045654` (main, commit `9efd72b`); histórico do PR em `45995177713` (commit `7dc9f0e`) | — |
+| 7 | Manifestos validados | **CONCLUÍDO** | Hassfest oficial aprovado nos runs `45983936564` (PR), `46273045654` (código) e `46332248149` (documentação) | — |
+| 8 | CI configurada e executada | **CONCLUÍDO** | 5 jobs aprovados no run `46273045654` (código, commit `9efd72b`) e no run `46332248149` (documentação, commit `db5e3b8`); histórico do PR em `45995177713` (commit `7dc9f0e`) | — |
 | 9 | Testes automatizados executados | **CONCLUÍDO** | **113 testes e 47 subtestes** no run `45983936564` (commit `0a92454`); 38 testes de frontend; 112/1/47 no Windows suplementar | — |
-| 10 | Hassfest validado | **CONCLUÍDO** | jobs `hassfest` aprovados nos runs `45983936564` e `46273045654` | — |
+| 10 | Hassfest validado | **CONCLUÍDO** | jobs `hassfest` aprovados nos runs `45983936564`, `46273045654` e `46332248149` | — |
 | 11 | Requisitos HACS verificados | **PARCIAL** | HACS Action aprovada com ignores `brands`, `description`, `issues`, `topics` | `brand/icon.png`, descrição/topics, release e Action sem ignores para o catálogo padrão |
 | 12 | Repositório de add-ons validado | **PARCIAL** | metadados validados; tag/digest upstream confirmada no GHCR com `linux/amd64` e `linux/arm64`; `0.2.0` instalada/testada em HA real | Atualização `0.1.1 → 0.2.0` pela loja e `aarch64` |
 | 13 | Arquiteturas documentadas | **CONCLUÍDO** | `amd64` e `aarch64` em `config.yaml`; matriz distingue declaração, índice OCI e execução | `aarch64` não executado |
@@ -34,7 +35,7 @@ teste executado.
 | 17 | Instruções de suporte disponíveis | **CONCLUÍDO** | README, templates de issue e `DOCS.md` | — |
 | 18 | Testes manuais | **PARCIAL** | seis cenários funcionais aprovados pelo usuário em HA real | backup/restauração, `aarch64`, atualização pela loja, options flow/reauth, WAF externo |
 
-## CI atual na `main`
+## CI do código `0.2.0`
 
 | Item | Resultado |
 |---|---|
@@ -48,6 +49,9 @@ teste executado.
 | Hassfest | **Sucesso** |
 | HACS validation | **Sucesso** (com ignores `brands`, `description`, `issues`, `topics`) |
 
+O commit documental `db5e3b8` passou nos cinco jobs do run `46332248149`; ele
+não altera o código e não é usado para contagens.
+
 ## CI do PR #1 — histórico
 
 | Item | Resultado |
@@ -60,8 +64,8 @@ teste executado.
 | Integration tests (Linux, Python 3.14.10, HA 2026.10.4) | **Sucesso — 113 testes, 47 subtestes** |
 | Frontend build | **Sucesso — 38 testes, typecheck, build e bundle reproduzível** |
 
-A execução atual comprova a CI no commit `9efd72b` da `main`. As contagens de
-testes são da execução do PR `45983936564`, não da execução atual.
+A execução `46273045654` comprova a CI no commit de código `9efd72b`. As
+contagens de testes são da execução do PR `45983936564`, não da execução atual.
 
 ## Validação local complementar
 
@@ -166,9 +170,10 @@ sendo o caminho descrito em
 ## O que não bloqueia a preparação
 
 - README, DOCS, AGENTS, CHANGELOG e documentos de distribuição estão atualizados.
-- CI, Hassfest e HACS Action aprovados na `main` no run `46273045654`
-  (commit `9efd72b`, 5/5 jobs); as contagens de 113 testes Linux, 47 subtests e
-  38 testes de frontend são do run `45983936564` (commit `0a92454`).
+- CI, Hassfest e HACS Action aprovados no código (run `46273045654`, commit
+  `9efd72b`, 5/5 jobs) e na documentação (run `46332248149`, commit `db5e3b8`,
+  5/5 jobs); as contagens de 113 testes Linux, 47 subtests e 38 testes de
+  frontend são do run `45983936564` (commit `0a92454`).
 - Os seis cenários funcionais principais foram aprovados em Home Assistant real.
 - O validador local cobre metadados, versões, links, LF, segredos e regras de
   tradução equivalentes às que mais quebram o Hassfest.

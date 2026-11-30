@@ -12,15 +12,17 @@ adiciona configuração pela interface, um checklist de configuração de 16 eta
 e um painel administrativo somente leitura.
 
 > **Estado atual:** `0.2.0` integrada à `main` pelo squash do PR #1 (commit
-> `1be69a8`, 28/11/2026); o commit atual da `main` é `9efd72b`. Ainda **não há
-> tag nem GitHub Release publicada**. A CI do commit `9efd72b` passou nos cinco
-> jobs (run `46273045654`). As contagens de 113 testes Linux, 47 subtests e 38
-> testes de frontend são da execução `45983936564` (commit `0a92454`), anterior
-> ao merge. A versão `0.2.0` foi instalada e testada em Home Assistant real;
-> seis cenários funcionais foram aprovados manualmente. `aarch64`,
-> backup/restauração e atualização pela loja ainda estão pendentes. Leia a
-> [matriz de validação](docs/VALIDATION-MATRIX.md) antes de instalar. Este projeto
-> **não** é afiliado à Amazon ou ao Music Assistant.
+> `1be69a8`, 28/11/2026). O último commit funcional é `9efd72b` (integração e
+> testes; o add-on não teve alteração funcional após o squash; CI `46273045654`,
+> 5/5 jobs); o commit documental revisado é `db5e3b8` (CI `46332248149`, 5/5
+> jobs). Ainda **não há tag nem GitHub Release publicada**. As contagens de 113
+> testes Linux, 47 subtests e 38 testes de frontend são da execução
+> `45983936564` (commit `0a92454`), anterior ao merge. A versão `0.2.0` foi
+> instalada e testada em Home Assistant real; seis cenários funcionais foram
+> aprovados manualmente. `aarch64`, backup/restauração e atualização pela loja
+> ainda estão pendentes. Leia a
+> [matriz de validação](docs/VALIDATION-MATRIX.md) antes de instalar. Este
+> projeto **não** é afiliado à Amazon ou ao Music Assistant.
 
 ## O problema que este projeto resolve
 
@@ -395,7 +397,8 @@ Não há canal oficial de suporte por e-mail, Discord ou comunidade. O repositó
 
 | Item | Estado |
 |---|---|
-| CI na `main` | **5 jobs aprovados** no run `46273045654`, commit `9efd72b` |
+| CI do código `0.2.0` | **5 jobs aprovados** no run `46273045654`, commit `9efd72b` |
+| CI do commit documental | **5 jobs aprovados** no run `46332248149`, commit `db5e3b8` |
 | CI do PR #1 (histórico) | **5 jobs aprovados** no run `45995177713`, commit `7dc9f0e` |
 | Suíte pytest no CI Linux | **113 testes e 47 subtestes** (run `45983936564`, commit `0a92454`) |
 | Frontend | **38 testes** (run `45983936564`); typecheck e build aprovados |
@@ -409,10 +412,10 @@ Não há canal oficial de suporte por e-mail, Discord ou comunidade. O repositó
 | Backup/restauração e atualização pela loja | Pendentes |
 | Catálogo padrão do HACS | Pendente de `brand/icon.png`, descrição/topics e Release |
 
-Os resultados de CI da tabela têm commits distintos: a execução `46273045654`
-aprovou os cinco jobs no commit `9efd72b`; o run final do PR `45995177713`
-aprovou os cinco jobs em `7dc9f0e`; as contagens de testes são do run
-`45983936564`, em `0a92454`.
+Os resultados de CI da tabela têm commits distintos: o run `46273045654`
+aprovou o código em `9efd72b`; o run `46332248149` aprovou a documentação em
+`db5e3b8`; o run final do PR `45995177713` aprovou `7dc9f0e`; as contagens de
+testes são do run `45983936564`, em `0a92454`.
 
 Os testes manuais foram realizados pelo usuário em Home Assistant real e não
 fazem parte da CI. Os testes locais no Windows usaram shims fora do repositório e
@@ -512,10 +515,11 @@ Validation is partial but substantially complete: `0.2.0` was installed and
 tested on a real Home Assistant instance, and six manual scenarios passed
 (invocation without active music, track change, pause/resume, next track,
 multiple Echos, and the sidebar panel). `0.2.0` is merged into `main` (squash
-commit `1be69a8`); the current `main` commit is `9efd72b` and CI passed all five
-jobs (run `46273045654`). The 113 Linux tests, 47 subtests, and 38 frontend
-tests were recorded in run `45983936564` (`0a92454`). No tag or GitHub Release
-has been published, and HACS custom installation has not been tested.
+commit `1be69a8`); the last functional commit is `9efd72b` (CI run `46273045654`,
+5/5) and the reviewed documentation commit is `db5e3b8` (CI run `46332248149`,
+5/5). The 113 Linux tests, 47 subtests, and 38 frontend tests were recorded in
+run `45983936564` (`0a92454`). No tag or GitHub Release has been published, and
+HACS custom installation has not been tested.
 `aarch64`, backup/restore, and a store upgrade remain pending. See
 [`docs/VALIDATION-MATRIX.md`](docs/VALIDATION-MATRIX.md) and
 [`alexa_ma_skill/DOCS.md`](alexa_ma_skill/DOCS.md).

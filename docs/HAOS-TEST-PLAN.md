@@ -6,14 +6,18 @@
 > e painel lateral. Backup/restauração, `aarch64`, atualização pela loja,
 > options flow/reauth e a matriz externa completa continuam pendentes.
 
-Este é o **roteiro** de validação manual da versão `0.2.0`. O código-alvo atual é
-a `main` no commit `9efd72ba6e54d5e593ed9ab81422c287ff563700`, o estado de
-referência para os testes antes da publicação. O roteiro **não** afirma que esse
-commit já foi submetido à validação manual: a instalação e os seis cenários
-registrados acima foram executados na versão `0.2.0`, mas o commit exato usado
-naquele teste não foi registrado. Após a publicação, a tag `v0.2.0` será a
-referência imutável da versão. Hashes de execuções de CI citados em outros
-documentos são evidência histórica e não definem o código deste roteiro.
+Este é o **roteiro** de validação manual da versão `0.2.0`. A referência de
+**código** é o último commit funcional,
+`9efd72ba6e54d5e593ed9ab81422c287ff563700` (integração e testes; CI
+`46273045654`, 5/5). O add-on não teve alteração funcional após o squash
+`1be69a8`. O commit documental revisado é `db5e3b8` (CI `46332248149`, 5/5) e
+não altera o código. O HEAD da `main` avança com commits documentais; após a
+publicação, a tag `v0.2.0` será a referência imutável. O roteiro **não** afirma
+que esse commit já foi submetido à validação manual: a instalação e os seis
+cenários registrados acima foram executados na versão `0.2.0`, mas o commit
+exato usado naquele teste não foi registrado. Hashes de execuções de CI citados
+em outros documentos são evidência histórica e não definem o código deste
+roteiro.
 
 ## 1. Versão sob teste e canais de instalação
 
@@ -21,13 +25,13 @@ documentos são evidência histórica e não definem o código deste roteiro.
 |---|---|---|
 | Loja de add-ons apontando para `main` | Add-on **0.2.0** (manifesto da `main`) | **Não usar** (instalação pela loja não registrada) |
 | HACS/repositório personalizado | Sem Release publicada; comportamento não testado | **Não usar** |
-| Add-on **local** a partir do commit `9efd72b` | Add-on **0.2.0** | **Alvo** (instalação ainda não registrada neste commit) |
+| Add-on **local** a partir do commit de código `9efd72b` | Add-on **0.2.0** | **Alvo** (instalação ainda não registrada neste commit) |
 | Integração copiada manualmente do mesmo commit | Integração **0.2.0** | **Alvo** (cópia ainda não registrada neste commit) |
 | Release pública futura | 0.2.0 após tag/Release (não existe) | Ainda não existe |
 
 As linhas marcadas como **Alvo** indicam o que o roteiro manda instalar; elas
-**não** registram execução. A instalação local a partir de `9efd72b` ainda não
-tem evidência registrada.
+**não** registram execução. A instalação local a partir do commit de código
+`9efd72b` ainda não tem evidência registrada.
 
 **Regra:** para validar a 0.2.0, use o add-on local e a integração copiada do
 **mesmo commit**. A loja de add-ons lê a `main` e oferece a `0.2.0`, mas a
@@ -69,9 +73,9 @@ Assistant, versão do Supervisor, túnel/proxy, data e responsável pelo teste.
 > Assistant"**. Em uma conta com mais de uma, ele pode apagar as extras e manter
 > uma. Use uma conta de teste e confira as skills antes do setup.
 
-## 3. Obter o commit-alvo
+## 3. Obter o commit de código
 
-Baixe o arquivo do **commit-alvo**, não do branch (o branch pode avançar):
+Baixe o arquivo do **commit de código**, não do HEAD documental (o branch avança):
 
 ```text
 https://github.com/flaviocorrea13/alexa-skill/archive/9efd72ba6e54d5e593ed9ab81422c287ff563700.tar.gz
@@ -92,8 +96,9 @@ O `git rev-parse HEAD` deve retornar exatamente:
 9efd72ba6e54d5e593ed9ab81422c287ff563700
 ```
 
-Após a publicação, a tag `v0.2.0` passa a ser a referência imutável e deve ser
-usada no lugar do commit.
+Este é o último commit funcional; o commit documental `db5e3b8` é posterior e
+não altera o add-on nem a integração. Após a publicação, use a tag imutável
+`v0.2.0`.
 
 Extraia o arquivo e localize:
 
@@ -107,7 +112,7 @@ converta `run.sh` para CRLF; o add-on não inicia com CRLF.
 
 ### Hashes esperados dos arquivos de identidade
 
-Os hashes abaixo são de arquivos do commit-alvo, calculados com LF; não são
+Os hashes abaixo são de arquivos do commit de código, calculados com LF; não são
 hashes de commits de CI. Confirme em HAOS com `sha256sum` (ou `Get-FileHash` no
 Windows, após copiar):
 
@@ -344,7 +349,8 @@ sensíveis).
 
 ## 15. Critérios de aprovação
 
-- Add-on local instalado com versão `0.2.0` e hashes do commit-alvo conferidos.
+- Add-on local instalado com versão `0.2.0` e hashes do commit de código
+  conferidos.
 - Integração carregada do mesmo commit e descoberta do slug
   `local_alexa_ma_skill`.
 - `/setup` e `/status` acessíveis apenas na rede local.

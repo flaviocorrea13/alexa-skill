@@ -7,8 +7,8 @@ expõe a skill Alexa usada para controlar o Music Assistant por voz.
 > **Escopo desta versão:** o **add-on** é o componente necessário. A integração
 > em `custom_components/alexa_ma_skill/` é **opcional** e inclui o checklist de
 > 16 etapas e o painel administrativo **Alexa MA**. CI, Hassfest e HACS Action
-> (com ignores) passaram nos cinco jobs do run `46273045654` (commit `9efd72b`).
-> A `0.2.0` foi
+> (com ignores) passaram no run `46273045654` (código, commit `9efd72b`); o
+> commit documental `db5e3b8` passou no run `46332248149`. A `0.2.0` foi
 > instalada e testada em HA real; ainda faltam um teste dedicado do options flow
 > e validações de `aarch64`/backup. Consulte a
 > [`docs/VALIDATION-MATRIX.md`](https://github.com/flaviocorrea13/alexa-skill/blob/main/docs/VALIDATION-MATRIX.md)
@@ -402,7 +402,7 @@ Alterações de configuração invalidam apenas as etapas manuais dependentes:
 - Os testes de config flow e da suíte completa passaram no CI Linux (113 testes
   e 47 subtestes, commit `0a92454`), assim como os 38 testes de frontend. A
   execução no Windows com shims foi apenas suplementar. Hassfest e HACS Action
-  (com ignores) também passaram; a CI atual no commit `9efd72b` (run
+  (com ignores) também passaram; a CI do código no commit `9efd72b` (run
   `46273045654`) aprovou os cinco jobs. A `0.2.0` foi validada em HA real no
   fluxo principal e no painel; ainda faltam teste E2E dedicado do
   options flow/reauth, `aarch64` e backup/restauração.
@@ -1155,8 +1155,9 @@ não fazem parte da CI.
 
 A CI fica em `.github/workflows/ci.yml` e executa, em Linux, validação de
 metadados, testes do add-on, testes da integração, ruff, testes/build do
-frontend, Hassfest e HACS Action. A execução atual `46273045654`, no commit
-`9efd72b`, aprovou os cinco jobs. As contagens de 113 testes Linux, 47 subtestes
+frontend, Hassfest e HACS Action. A execução do código `46273045654`, no commit
+`9efd72b`, aprovou os cinco jobs; o commit documental `db5e3b8` passou no run
+`46332248149`. As contagens de 113 testes Linux, 47 subtestes
 e 38 testes de frontend são da execução `45983936564`, no commit `0a92454`. Ela
 não publica imagens, tags ou Releases.
 
