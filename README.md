@@ -12,13 +12,12 @@ adiciona configuração pela interface, um checklist de configuração de 16 eta
 e um painel administrativo somente leitura.
 
 > **Estado atual:** `0.2.0` integrada à `main` pelo squash do PR #1 (commit
-> `1be69a8`, 28/11/2026). Ainda **não há tag nem GitHub Release publicada**. A CI
-> pós-merge passou nos cinco jobs no commit `1be69a8` (run `46136556843`); a
-> execução final do PR (run `45995177713`, commit `7dc9f0e`) também passou nos
-> cinco jobs. As contagens de 113 testes Linux, 47 subtests e 38 testes de
-> frontend são da execução `45983936564` (commit `0a92454`), anterior ao último
-> commit documental. A versão `0.2.0` foi instalada e testada em Home Assistant
-> real; seis cenários funcionais foram aprovados manualmente. `aarch64`,
+> `1be69a8`, 28/11/2026); o commit atual da `main` é `9efd72b`. Ainda **não há
+> tag nem GitHub Release publicada**. A CI do commit `9efd72b` passou nos cinco
+> jobs (run `46273045654`). As contagens de 113 testes Linux, 47 subtests e 38
+> testes de frontend são da execução `45983936564` (commit `0a92454`), anterior
+> ao merge. A versão `0.2.0` foi instalada e testada em Home Assistant real;
+> seis cenários funcionais foram aprovados manualmente. `aarch64`,
 > backup/restauração e atualização pela loja ainda estão pendentes. Leia a
 > [matriz de validação](docs/VALIDATION-MATRIX.md) antes de instalar. Este projeto
 > **não** é afiliado à Amazon ou ao Music Assistant.
@@ -107,7 +106,6 @@ add-on Alexa MA Skill :5000                 Music Assistant :8097
 - Options flow completo e reauth, que ainda não têm teste end-to-end dedicado.
 - Setup assistido e checklist.
 - Locales `fr-CA` e `nl-NL` na criação da skill.
-- Arquitetura `aarch64` em execução real.
 
 ### Não implementado
 
@@ -140,12 +138,13 @@ realmente testado.
 
 > **Versão 0.2.0 na `main`, ainda sem Release:** o código foi integrado pelo
 > squash do PR #1 (commit `1be69a8`) e o manifesto da `main` declara `0.2.0`,
-> mas **não existe tag nem GitHub Release `0.2.0`** e o fluxo de
-> instalação/atualização pela loja ainda não foi testado. O HACS instala versões
-> publicadas, então mantém a `0.1.x` até a Release `0.2.0` ser criada. Para a
-> integração, use a cópia manual de
-> `custom_components/alexa_ma_skill/` da `main` ou aguarde a Release. O roteiro
-> completo está em [`docs/HAOS-TEST-PLAN.md`](docs/HAOS-TEST-PLAN.md).
+> mas **não existe tag nem GitHub Release** e o repositório não tem versão
+> publicada. O fluxo de instalação/atualização pela loja de add-ons ainda não
+> foi testado. A estrutura para HACS como repositório personalizado está
+> preparada, mas a instalação por HACS **não foi testada** e o comportamento sem
+> Releases não está comprovado. Para a integração, use a cópia manual de
+> `custom_components/alexa_ma_skill/` da `main` ou aguarde uma Release. O
+> roteiro completo está em [`docs/HAOS-TEST-PLAN.md`](docs/HAOS-TEST-PLAN.md).
 
 ### 1. Adicionar o repositório de add-ons
 
@@ -184,12 +183,14 @@ pela interface e o setup assistido.
 4. Escolha **Alexa MA Skill**.
 5. Se houver mais de um add-on correspondente, selecione o slug correto.
 
-**HACS:** o repositório está preparado para instalação como repositório
-personalizado do HACS e a HACS Action **passou no CI**. Não há inclusão no
-catálogo padrão e ainda falta
-`custom_components/alexa_ma_skill/brand/icon.png`. A partir do Home Assistant
-2026.11, o HACS é distribuído como **Marketplace**; os nomes de menu podem
-variar.
+**HACS:** a estrutura de repositório personalizado está preparada. A HACS
+Action passou no CI **com os ignores `brands`, `description`, `issues` e
+`topics`**, o que não equivale à aprovação para o catálogo oficial. Não há tag
+nem Release publicada e a instalação via HACS **não foi testada** neste
+projeto. Também não há inclusão no catálogo padrão, e ainda faltam
+`custom_components/alexa_ma_skill/brand/icon.png`, descrição e topics no
+GitHub. A partir do Home Assistant 2026.11, o HACS é distribuído como
+**Marketplace**; os nomes de menu podem variar.
 
 #### Painel administrativo
 
@@ -394,25 +395,24 @@ Não há canal oficial de suporte por e-mail, Discord ou comunidade. O repositó
 
 | Item | Estado |
 |---|---|
-| CI na `main` (pós-merge) | **5 jobs aprovados** no run `46136556843`, commit `1be69a8` |
-| CI do PR #1 (final) | **5 jobs aprovados** no run `45995177713`, commit `7dc9f0e` |
+| CI na `main` | **5 jobs aprovados** no run `46273045654`, commit `9efd72b` |
+| CI do PR #1 (histórico) | **5 jobs aprovados** no run `45995177713`, commit `7dc9f0e` |
 | Suíte pytest no CI Linux | **113 testes e 47 subtestes** (run `45983936564`, commit `0a92454`) |
 | Frontend | **38 testes** (run `45983936564`); typecheck e build aprovados |
 | Config flow (6 testes) | Aprovados no CI Linux |
 | Hassfest | **Aprovado no CI** |
-| HACS Action | **Aprovada no CI** (com ignores de metadados do GitHub) |
+| HACS Action | **Aprovada no CI** com ignores `brands`, `description`, `issues`, `topics` |
 | Add-on `0.2.0` em HA real | **Instalado e testado**; seis cenários funcionais manuais aprovados pelo usuário |
 | Testes locais no Windows | **112 aprovados, 1 ignorado, 47 subtestes** (suplementar; não é CI) |
 | Add-on (unitários) | 16 testes locais aprovados (1 pulo POSIX) |
 | `aarch64` | Não executado |
 | Backup/restauração e atualização pela loja | Pendentes |
-| Catálogo padrão do HACS | Pendente de `brand/icon.png` e Release |
+| Catálogo padrão do HACS | Pendente de `brand/icon.png`, descrição/topics e Release |
 
-Os resultados de CI da tabela têm commits distintos: a execução pós-merge
-`46136556843` aprovou os cinco jobs na `main` (`1be69a8`); o run final do PR
-`45995177713` aprovou os cinco jobs em `7dc9f0e`; as contagens de testes são do
-run `45983936564`, em `0a92454`. Este diff documental posterior ainda precisa de
-uma nova execução da CI no commit final.
+Os resultados de CI da tabela têm commits distintos: a execução `46273045654`
+aprovou os cinco jobs no commit `9efd72b`; o run final do PR `45995177713`
+aprovou os cinco jobs em `7dc9f0e`; as contagens de testes são do run
+`45983936564`, em `0a92454`.
 
 Os testes manuais foram realizados pelo usuário em Home Assistant real e não
 fazem parte da CI. Os testes locais no Windows usaram shims fora do repositório e
@@ -512,10 +512,10 @@ Validation is partial but substantially complete: `0.2.0` was installed and
 tested on a real Home Assistant instance, and six manual scenarios passed
 (invocation without active music, track change, pause/resume, next track,
 multiple Echos, and the sidebar panel). `0.2.0` is merged into `main` (squash
-commit `1be69a8`, 28/11/2026) and post-merge CI passed all five jobs (run
-`46136556843`); the PR's final run `45995177713` (`7dc9f0e`) also passed 5/5.
-The 113 Linux tests, 47 subtests, and 38 frontend tests were recorded in run
-`45983936564` (`0a92454`). No tag or GitHub Release has been published yet.
+commit `1be69a8`); the current `main` commit is `9efd72b` and CI passed all five
+jobs (run `46273045654`). The 113 Linux tests, 47 subtests, and 38 frontend
+tests were recorded in run `45983936564` (`0a92454`). No tag or GitHub Release
+has been published, and HACS custom installation has not been tested.
 `aarch64`, backup/restore, and a store upgrade remain pending. See
 [`docs/VALIDATION-MATRIX.md`](docs/VALIDATION-MATRIX.md) and
 [`alexa_ma_skill/DOCS.md`](alexa_ma_skill/DOCS.md).

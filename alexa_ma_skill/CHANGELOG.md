@@ -89,8 +89,8 @@ descritas em `docs/DISTRIBUTION-READINESS.md`.
 
 - Home Assistant mínimo declarado em `hacs.json`: `2026.10.4`, a versão do
   ambiente de desenvolvimento. Versões anteriores não foram validadas.
-- Arquiteturas do add-on: `amd64` e `aarch64` declaradas. Execução real
-  comprovada apenas em `amd64`.
+- Arquiteturas do add-on: `amd64` e `aarch64` declaradas. A arquitetura da
+  execução real não foi registrada; `aarch64` não foi executado.
 - Music Assistant: sem versão mínima comprovada.
 - Não há dependência de Nabu Casa.
 
@@ -104,9 +104,10 @@ descritas em `docs/DISTRIBUTION-READINESS.md`.
 
 ### Validação automatizada
 
-- CI do GitHub Actions aprovada no commit `8ab7492` (run `45716728724`): 5 jobs,
-  107 testes Linux/HA, 26 subtests e 38 testes de frontend.
-- Validação local suplementar no Windows: 106 testes aprovados, 1 ignorado e 26
+- CI do GitHub Actions aprovada na `main` no commit `9efd72b` (run
+  `46273045654`): 5 jobs. As contagens de 113 testes Linux/HA, 47 subtests e 38
+  testes de frontend são da execução `45983936564` (commit `0a92454`).
+- Validação local suplementar no Windows: 112 testes aprovados, 1 ignorado e 47
   subtests; typecheck, Ruff, formatação, `compileall`, `bash -n` e
   `validate_repo.py` aprovados.
 
@@ -118,6 +119,9 @@ descritas em `docs/DISTRIBUTION-READINESS.md`.
   lateral. Esses testes não fazem parte da CI.
 
 ## 0.1.1 - 2026-11-23
+
+> Versão de desenvolvimento. Esta seção não comprova tag ou GitHub Release
+> publicada; o repositório não possui tags/Releases.
 
 ### Corrigido
 

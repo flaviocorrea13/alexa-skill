@@ -9,10 +9,12 @@
 ## Estado da integração
 
 - PR #1 mesclado por **Squash and merge** em 28/11/2026.
-- Commit na `main`: `1be69a83cb30828ab4b5f364e6d8333dd06d48e6`.
-- CI pós-merge na `main`: run `46136556843`, **5/5 jobs aprovados**.
+- Commit do merge na `main`: `1be69a83cb30828ab4b5f364e6d8333dd06d48e6`.
+- Commit atual da `main`: `9efd72ba6e54d5e593ed9ab81422c287ff563700`.
+- CI atual na `main`: run `46273045654`, **5/5 jobs aprovados**.
 - Run final do PR: `45995177713` (commit `7dc9f0e`), **5/5 jobs aprovados**.
 - Tag e GitHub Release `0.2.0`: **ainda não publicadas**.
+- Instalação via HACS personalizado: **não testada**.
 
 ## Título sugerido
 
@@ -126,25 +128,29 @@ checklist de 16 etapas e um painel administrativo somente leitura.
 
 - PR #1: **mesclado** por squash em `1be69a8` (28/11/2026); a `0.2.0` está na
   `main`.
-- CI pós-merge na `main`: **aprovada** no run `46136556843`, 5/5 jobs.
+- CI atual na `main`: **aprovada** no run `46273045654` (commit `9efd72b`),
+  5/5 jobs.
 - CI do PR: **aprovada** no run `45995177713` (commit `7dc9f0e`), 5/5 jobs;
   **113 testes Linux e 47 subtestes** e **38 testes de frontend** registrados no
   run `45983936564` (commit `0a92454`).
 - Instalação e fluxo principal da `0.2.0`: **aprovados pelo usuário em HA real**,
   incluindo os seis cenários funcionais.
+- Instalação via HACS personalizado: **não testada**; não há tag/Release
+  publicada e o comportamento sem Releases precisa de confirmação.
 - Atualização `0.1.1 → 0.2.0` pela loja.
 - Backup/restauração e `aarch64`.
 - Options flow/reauth E2E e estados de erro/reconexão do painel.
-- `brand/icon.png` e uma Release completa para o catálogo padrão do HACS.
+- `brand/icon.png`, descrição/topics no GitHub e uma Release completa para o
+  catálogo padrão do HACS.
 - Captura das screenshots reais sem dados sensíveis.
 - Criação da tag e da GitHub Release `v0.2.0`, com autorização explícita.
 
 ## Checklist pré-publicação
 
-- [ ] CI verde no commit **final** da release (o run `46136556843` aprovou a
-  `main` em `1be69a8`; repetir após este diff documental).
+- [ ] CI verde no commit **final** da release (o run `46273045654` aprovou a
+  `main` em `9efd72b`; repetir após este diff documental).
 - [ ] Hassfest verde no commit final.
-- [ ] HACS Action verde no commit final.
+- [ ] HACS Action verde no commit final, sem ignores, para o catálogo oficial.
 - [ ] `pytest` completo aprovado em Linux no commit final.
 - [x] Versão `0.2.0` consistente em `config.yaml`, `manifest.json` e CHANGELOG.
 - [x] Instalação e fluxo principal testados em HA real.
@@ -152,7 +158,8 @@ checklist de 16 etapas e um painel administrativo somente leitura.
 - [x] Aviso BSD-3-Clause do Lit incorporado ao repositório e ao bundle.
 - [ ] Atualização pela loja testada.
 - [ ] Backup/restauração e `aarch64` validados.
-- [ ] `brand/icon.png` presente.
+- [ ] Instalação via HACS personalizado testada.
+- [ ] `brand/icon.png` presente e descrição/topics configurados no GitHub.
 - [x] Matriz de validação atualizada com evidências.
 - [ ] Screenshots reais adicionadas em `docs/images/`.
 - [ ] Nenhum segredo em diff, logs, issues ou screenshots.

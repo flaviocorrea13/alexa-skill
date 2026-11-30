@@ -7,7 +7,8 @@ expõe a skill Alexa usada para controlar o Music Assistant por voz.
 > **Escopo desta versão:** o **add-on** é o componente necessário. A integração
 > em `custom_components/alexa_ma_skill/` é **opcional** e inclui o checklist de
 > 16 etapas e o painel administrativo **Alexa MA**. CI, Hassfest e HACS Action
-> passaram nos cinco jobs do run `45716728724` (commit `8ab7492`). A `0.2.0` foi
+> (com ignores) passaram nos cinco jobs do run `46273045654` (commit `9efd72b`).
+> A `0.2.0` foi
 > instalada e testada em HA real; ainda faltam um teste dedicado do options flow
 > e validações de `aarch64`/backup. Consulte a
 > [`docs/VALIDATION-MATRIX.md`](https://github.com/flaviocorrea13/alexa-skill/blob/main/docs/VALIDATION-MATRIX.md)
@@ -89,16 +90,21 @@ configuração e diagnóstico. O add-on funciona sem ela.
 
 **HACS (repositório personalizado):**
 
+A estrutura está preparada, mas a instalação via HACS **não foi testada** neste
+projeto. Não há tag nem GitHub Release publicada; o comportamento sem Releases
+precisa de confirmação.
+
 1. Abra o HACS e escolha **Integrações**.
 2. No menu de três pontos, escolha **Repositórios personalizados**.
 3. Adicione `https://github.com/flaviocorrea13/alexa-skill` como integração.
 4. Instale **Alexa MA Skill** e reinicie o Home Assistant.
 
-O HACS não é necessário. A HACS Action passou no CI para a instalação como
-repositório personalizado; a inclusão no catálogo padrão **não foi validada** e
-ainda exige `custom_components/alexa_ma_skill/brand/icon.png` e uma Release
-publicada. A partir do Home Assistant 2026.11, o HACS é distribuído como
-**Marketplace**; os nomes de menu podem variar.
+O HACS não é necessário. A HACS Action passou no CI **com os ignores `brands`,
+`description`, `issues` e `topics`**, o que não equivale à aprovação para o
+catálogo oficial. A inclusão no catálogo padrão **não foi validada** e ainda
+exige `custom_components/alexa_ma_skill/brand/icon.png`, descrição/topics no
+GitHub e uma Release publicada. A partir do Home Assistant 2026.11, o HACS é
+distribuído como **Marketplace**; os nomes de menu podem variar.
 
 ### Descoberta do add-on
 
@@ -393,12 +399,13 @@ Alterações de configuração invalidam apenas as etapas manuais dependentes:
   integração.
 - O teste de stream confirma HTTPS/resposta, não o conteúdo do áudio.
 - Testes de reprodução e comandos dependem de confirmação manual real.
-- Os testes de config flow e da suíte completa passaram no CI Linux (107 testes
-  e 26 subtestes, commit `8ab7492`), assim como os 38 testes de frontend. A
+- Os testes de config flow e da suíte completa passaram no CI Linux (113 testes
+  e 47 subtestes, commit `0a92454`), assim como os 38 testes de frontend. A
   execução no Windows com shims foi apenas suplementar. Hassfest e HACS Action
-  também passaram. A `0.2.0` foi validada em HA real no fluxo principal e no
-  painel; ainda faltam teste E2E dedicado do options flow/reauth, `aarch64` e
-  backup/restauração.
+  (com ignores) também passaram; a CI atual no commit `9efd72b` (run
+  `46273045654`) aprovou os cinco jobs. A `0.2.0` foi validada em HA real no
+  fluxo principal e no painel; ainda faltam teste E2E dedicado do
+  options flow/reauth, `aarch64` e backup/restauração.
 - A integração não gerencia `TZ` nem tenta recuperar segredos que o Supervisor
   mantém apenas em arquivos.
 - A versão mínima declarada em `hacs.json` é Home Assistant `2026.10.4`
@@ -410,7 +417,8 @@ Alterações de configuração invalidam apenas as etapas manuais dependentes:
 
 - Home Assistant OS ou Home Assistant Supervised, com add-ons habilitados.
 - Arquitetura `amd64` ou `aarch64`. A imagem upstream publica as duas
-  arquiteturas, mas a execução real do add-on foi observada apenas em `amd64`.
+  arquiteturas; a arquitetura da execução real não foi registrada e `aarch64`
+  não foi executado.
 - Music Assistant instalado e acessível na sua rede.
 - Uma conta de desenvolvedor da Amazon:
   <https://developer.amazon.com/alexa/console/ask>.
@@ -1147,9 +1155,10 @@ não fazem parte da CI.
 
 A CI fica em `.github/workflows/ci.yml` e executa, em Linux, validação de
 metadados, testes do add-on, testes da integração, ruff, testes/build do
-frontend, Hassfest e HACS Action. A execução `45716728724`, no commit `8ab7492`,
-aprovou os cinco jobs: 107 testes Linux, 26 subtests e 38 testes de frontend.
-Ela não publica imagens, tags ou Releases.
+frontend, Hassfest e HACS Action. A execução atual `46273045654`, no commit
+`9efd72b`, aprovou os cinco jobs. As contagens de 113 testes Linux, 47 subtestes
+e 38 testes de frontend são da execução `45983936564`, no commit `0a92454`. Ela
+não publica imagens, tags ou Releases.
 
 ## Suporte
 
